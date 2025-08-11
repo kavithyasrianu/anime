@@ -1,0 +1,129 @@
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  animation: bgColorChange 5s infinite alternate;
+}
+
+@keyframes bgColorChange {
+  0% { background-color: #1e1e1e; }
+  25% { background-color: #0044cc; }
+  50% { background-color: #00aa88; }
+  75% { background-color: #aa0044; }
+  100% { background-color: #ff9900; }
+}
+
+
+.robot {
+  position: relative;
+  animation: danceMove 1s infinite alternate ease-in-out;
+}
+
+.head {
+  width: 80px;
+  height: 80px;
+  background-color: rgb(9, 211, 247);
+  border: 4px antiquewhite;
+  border-radius: 70px;
+  margin: 0 auto;
+  position: relative;
+}
+
+
+.eye {
+  width: 15px;
+  height: 15px;
+  background: black;
+  border-radius: 50%;
+  position: absolute;
+  top: 20px;
+}
+
+.eye.left { left: 15px; }
+.eye.right { right: 15px; }
+
+
+.mouth {
+  width: 30px;
+  height: 10px;
+  background: black;
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+
+.body {
+  width: 100px;
+  height: 120px;
+  background-color: #aa0044;
+  border-inline-end-color: #aa0044;
+  border-radius: 10px;
+  margin: 0 auto;
+}
+
+
+.arm {
+  width: 20px;
+  height: 100px;
+  background: chartreuse;
+  border: 3px solid #777;
+  position: absolute;
+  top: 80px;
+  transform-origin: top center;
+}
+
+.left-arm {
+  left: -30px;
+  animation: armMove 0.5s infinite alternate;
+  color: #aa0044;
+}
+
+.right-arm {
+  right: -30px;
+  animation: armMove 0.5s infinite alternate-reverse;
+  color: #aa0044;
+}
+
+
+.leg {
+  width: 20px;
+  height: 100px;
+  background-color: rgb(63, 218, 16);
+  border-color:  3px chartreuse;
+  position: absolute;
+  bottom: -100px;
+  transform-origin: top center;
+}
+
+.left-leg {
+  left: 15px;
+  animation: legMove 0.5s infinite alternate;
+}
+
+.right-leg {
+  right: 15px;
+  animation: legMove 0.5s infinite alternate-reverse;
+}
+
+
+@keyframes danceMove {
+  from { transform: rotate(-5deg); }
+  to { transform: rotate(5deg); }
+}
+
+@keyframes armMove {
+  from { transform: rotate(-30deg); }
+  to { transform: rotate(30deg); }
+}
+
+@keyframes legMove {
+  from { transform: rotate(15deg); }
+  to { transform: rotate(-15deg); }
+}
+
+
